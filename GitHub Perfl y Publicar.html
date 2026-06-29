@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuleta GitHub Pages · Pacman</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #11182d;
+      --panel-2: #17223f;
+      --text: #f5f7fb;
+      --muted: #aab6d3;
+      --accent: #ffe45e;
+      --accent-2: #38d9a9;
+      --accent-3: #7aa2ff;
+      --danger: #ff6b6b;
+      --line: rgba(255,255,255,.12);
+      --shadow: 0 22px 60px rgba(0,0,0,.35);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(122,162,255,.28), transparent 34rem),
+        radial-gradient(circle at bottom right, rgba(56,217,169,.18), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(11,16,32,.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: .4px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #111;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), #ffb703);
+      box-shadow: 0 10px 30px rgba(255,228,94,.25);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .94rem;
+      padding: 8px 10px;
+      border-radius: 999px;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      background: rgba(255,255,255,.08);
+    }
+
+    .hero {
+      padding: 72px 0 46px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,228,94,.32);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(255,228,94,.08);
+      font-weight: 700;
+      font-size: .88rem;
+    }
+
+    h1 {
+      margin: 20px 0 16px;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: .94;
+      letter-spacing: -3px;
+    }
+
+    .lead {
+      font-size: clamp(1.05rem, 2vw, 1.26rem);
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .terminal-card {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .terminal-top {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--danger);
+    }
+
+    .dot:nth-child(2) {
+      background: var(--accent);
+    }
+
+    .dot:nth-child(3) {
+      background: var(--accent-2);
+    }
+
+    .code-line {
+      font-family: "Consolas", "Courier New", monospace;
+      background: rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.08);
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin: 10px 0;
+      color: #dce6ff;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .code-line strong {
+      color: var(--accent-2);
+    }
+
+    section {
+      padding: 46px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      letter-spacing: -1.5px;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 58ch;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(17,24,45,.82);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.20);
+    }
+
+    .card-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(122,162,255,.16);
+      color: var(--accent-3);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .step-badge {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--panel-2);
+      color: var(--accent);
+      font-weight: 900;
+      border: 1px solid rgba(255,228,94,.22);
+    }
+
+    .step h3 {
+      margin: 0 0 4px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 12px;
+    }
+
+    .check {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(56,217,169,.08);
+      border: 1px solid rgba(56,217,169,.16);
+    }
+
+    .check span:first-child {
+      color: var(--accent-2);
+      font-weight: 900;
+    }
+
+    .warning {
+      border: 1px solid rgba(255,228,94,.28);
+      background: rgba(255,228,94,.08);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .warning h3 {
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    .footer {
+      padding: 34px 0 56px;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--line);
+      margin-top: 30px;
+    }
+
+    .url-box {
+      margin-top: 14px;
+      display: inline-flex;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.25);
+      border: 1px solid var(--line);
+      font-family: "Consolas", "Courier New", monospace;
+      color: var(--accent-2);
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="page nav">
+      <div class="brand">
+        <div class="brand-mark">GP</div>
+        <span>Chuleta GitHub Pages</span>
+      </div>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#objetivo">Objetivo</a></li>
+          <li><a href="#pasos">Pasos</a></li>
+          <li><a href="#configuracion">Configuración</a></li>
+          <li><a href="#resultado">Resultado</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page hero" id="objetivo">
+      <div>
+        <span class="kicker">🟡 Proyecto realizado · Pacman publicado</span>
+        <h1>Publicar una web HTML en GitHub Pages</h1>
+        <p class="lead">
+          Guía limpia del proceso realizado: crear cuenta, crear repositorio, subir un
+          <strong>index.html</strong>, activar GitHub Pages y obtener una URL pública.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pasos">Ver paso a paso</a>
+          <a class="btn btn-ghost" href="#resultado">Ver resultado</a>
+        </div>
+      </div>
+
+      <aside class="terminal-card" aria-label="Resumen técnico">
+        <div class="terminal-top">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <div class="code-line">usuario: <strong>jesusrojaslab</strong></div>
+        <div class="code-line">repositorio: <strong>pacman</strong></div>
+        <div class="code-line">archivo principal: <strong>index.html</strong></div>
+        <div class="code-line">pages: <strong>main / root</strong></div>
+        <div class="code-line">estado: <strong>publicado</strong></div>
+      </aside>
+    </section>
+
+    <section class="page">
+      <div class="section-head">
+        <div>
+          <h2>Resumen del proceso</h2>
+          <p>Los pasos importantes, sin los rodeos, los sustos ni las trampas visuales de GitHub.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-number">1</div>
+          <h3>Cuenta creada</h3>
+          <p>Se creó una cuenta nueva en GitHub usando el usuario <strong>jesusrojaslab</strong>.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-number">2</div>
+          <h3>Repositorio preparado</h3>
+          <p>Se creó un repositorio público llamado <strong>pacman</strong>.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-number">3</div>
+          <h3>Web publicada</h3>
+          <p>Se subió el archivo <strong>index.html</strong> y se activó GitHub Pages.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="pasos">
+      <div class="section-head">
+        <div>
+          <h2>Paso a paso limpio</h2>
+          <p>Esta es la secuencia que se puede repetir para publicar cualquier web sencilla.</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="step">
+          <div class="step-badge">01</div>
+          <div>
+            <h3>Crear cuenta en GitHub</h3>
+            <p>Entrar en github.com, pulsar en Sign up, introducir correo, elegir nombre de usuario y completar la verificación.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-badge">02</div>
+          <div>
+            <h3>Crear nuevo repositorio</h3>
+            <p>Desde el panel principal, pulsar Create repository y crear un repositorio público llamado pacman.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-badge">03</div>
+          <div>
+            <h3>Añadir descripción</h3>
+            <p>Usar una descripción clara: Juego Pacman en HTML, CSS y JavaScript publicado con GitHub Pages.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-badge">04</div>
+          <div>
+            <h3>Subir index.html</h3>
+            <p>Subir el archivo principal del proyecto y confirmar los cambios con Commit changes.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-badge">05</div>
+          <div>
+            <h3>Activar GitHub Pages</h3>
+            <p>Entrar en Settings, abrir Pages y configurar la publicación desde la rama main y la carpeta /(root).</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-badge">06</div>
+          <div>
+            <h3>Comprobar la URL</h3>
+            <p>Abrir la dirección generada por GitHub Pages y comprobar que la web carga correctamente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="configuracion">
+      <div class="section-head">
+        <div>
+          <h2>Configuración usada</h2>
+          <p>Los valores concretos que funcionaron en este proyecto.</p>
+        </div>
+      </div>
+
+      <div class="split">
+        <article class="warning">
+          <h3>⚠️ Nombre obligatorio</h3>
+          <p>
+            Para que GitHub Pages encuentre la página inicial, el archivo debe llamarse exactamente:
+          </p>
+          <div class="code-line">index.html</div>
+          <p>
+            Debe estar en la raíz del repositorio, no dentro de una carpeta.
+          </p>
+        </article>
+
+        <div class="checklist">
+          <div class="check">
+            <span>✓</span>
+            <div><strong>Repositorio:</strong> pacman</div>
+          </div>
+          <div class="check">
+            <span>✓</span>
+            <div><strong>Visibilidad:</strong> público</div>
+          </div>
+          <div class="check">
+            <span>✓</span>
+            <div><strong>Archivo principal:</strong> index.html</div>
+          </div>
+          <div class="check">
+            <span>✓</span>
+            <div><strong>Source:</strong> Deploy from a branch</div>
+          </div>
+          <div class="check">
+            <span>✓</span>
+            <div><strong>Branch:</strong> main</div>
+          </div>
+          <div class="check">
+            <span>✓</span>
+            <div><strong>Folder:</strong> /(root)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="resultado">
+      <div class="section-head">
+        <div>
+          <h2>Resultado final</h2>
+          <p>El juego quedó publicado correctamente en GitHub Pages.</p>
+        </div>
+      </div>
+
+      <div class="terminal-card">
+        <div class="terminal-top">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <p><strong>Repositorio:</strong></p>
+        <div class="code-line">https://github.com/jesusrojaslab/pacman</div>
+
+        <p><strong>Web publicada:</strong></p>
+        <div class="code-line">https://jesusrojaslab.github.io/pacman/</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="page">
+      <p>Chuleta creada para repetir el proceso de publicación de una web HTML en GitHub Pages.</p>
+      <div class="url-box">index.html + GitHub Pages + main /(root)</div>
+    </div>
+  </footer>
+</body>
+</html>
